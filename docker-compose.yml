@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: certificate-verify
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3001:3001"
+    volumes:
+      # Persistent staff accounts and (in demo mode) certificate data
+      - ./data:/app/data

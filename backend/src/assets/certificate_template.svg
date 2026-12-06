@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1350" viewBox="0 0 1900 1350">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDFCF8"/>
+      <stop offset="1" stop-color="#F6F3EA"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9A227"/>
+      <stop offset="0.5" stop-color="#F9BA1C"/>
+      <stop offset="1" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Paper -->
+  <rect width="1900" height="1350" fill="url(#paper)"/>
+
+  <!-- Borders -->
+  <rect x="44" y="44" width="1812" height="1262" fill="none" stroke="#111527" stroke-width="8"/>
+  <rect x="64" y="64" width="1772" height="1222" fill="none" stroke="#C9A227" stroke-width="2"/>
+
+  <!-- Corner ornaments -->
+  <g fill="#C9A227">
+    <rect x="88" y="88" width="54" height="6"/>
+    <rect x="88" y="88" width="6" height="54"/>
+    <rect x="1758" y="88" width="54" height="6"/>
+    <rect x="1806" y="88" width="6" height="54"/>
+    <rect x="88" y="1256" width="54" height="6"/>
+    <rect x="88" y="1208" width="6" height="54"/>
+    <rect x="1758" y="1256" width="54" height="6"/>
+    <rect x="1806" y="1208" width="6" height="54"/>
+  </g>
+
+  <!-- Title -->
+  <line x1="760" y1="168" x2="1140" y2="168" stroke="url(#gold)" stroke-width="4"/>
+  <text x="950" y="272" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-weight="bold" letter-spacing="12" fill="#111527">CERTIFICATE</text>
+  <text x="950" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" letter-spacing="14" fill="#8A7420">OF COMPLETION</text>
+
+  <!-- Intro -->
+  <text x="950" y="452" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-style="italic" fill="#4A4F63">This is to certify that</text>
+
+  <!-- Name and program are overlaid by the PDF generator. -->
+  <text x="950" y="612" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="23" fill="#4A4F63">has successfully completed the training program</text>
+
+  <!-- Certificate number label -->
+  <text x="450" y="940" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" letter-spacing="3" fill="#8A7420">CERTIFICATE ID</text>
+
+  <!-- QR placeholder (replaced by the real QR code in the PDF) -->
+  <rect x="1550" y="850" width="180" height="180" fill="#FFFFFF" stroke="#D8D3C4" stroke-width="2"/>
+  <text x="1640" y="1070" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="2" fill="#6B6F85">SCAN TO VERIFY</text>
+
+  <!-- Footer -->
+  <line x1="700" y1="1180" x2="1200" y2="1180" stroke="#C9A227" stroke-width="2"/>
+  <text x="950" y="1222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="1" fill="#6B6F85">This certificate can be verified online using the ID above or the QR code.</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "certificate-verification-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack certificate issuance and public verification system",
+  "scripts": {
+    "install:all": "npm --prefix backend ci && npm --prefix frontend ci",
+    "build": "npm --prefix frontend run build",
+    "start": "node backend/src/index.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

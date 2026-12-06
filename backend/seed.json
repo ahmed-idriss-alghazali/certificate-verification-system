@@ -1,0 +1,20 @@
+{
+  "_comment": "Generic sample certificates. _issueDayOffset is converted to a real issue_date the first time the demo store is created.",
+  "certificates": [
+    { "certificate_id": "CERT-2026-0001", "employee_name": "Alex Johnson",   "program_name": "Workplace Safety Fundamentals",    "trainer_name": "Dana Whitfield", "_issueDayOffset": -3  },
+    { "certificate_id": "CERT-2026-0002", "employee_name": "Priya Nair",     "program_name": "Data Protection & Cybersecurity",  "trainer_name": "Omar Haddad",    "_issueDayOffset": -8  },
+    { "certificate_id": "CERT-2026-0003", "employee_name": "Marcus Webb",    "program_name": "Fire Safety & Emergency Response", "trainer_name": "Lena Fischer",   "_issueDayOffset": -14 },
+    { "certificate_id": "CERT-2026-0004", "employee_name": "Sofia Rossi",    "program_name": "Leadership & Management Skills",   "trainer_name": "Dana Whitfield", "_issueDayOffset": -21 },
+    { "certificate_id": "CERT-2026-0005", "employee_name": "Jordan Lee",     "program_name": "Quality Management Systems",       "trainer_name": "Ravi Menon",     "_issueDayOffset": -29 },
+    { "certificate_id": "CERT-2026-0006", "employee_name": "Hannah Cole",    "program_name": "Customer Service Excellence",      "trainer_name": "Lena Fischer",   "_issueDayOffset": -38 },
+    { "certificate_id": "CERT-2026-0007", "employee_name": "Diego Alvarez",  "program_name": "Workplace Safety Fundamentals",    "trainer_name": "Omar Haddad",    "_issueDayOffset": -47 },
+    { "certificate_id": "CERT-2026-0008", "employee_name": "Mei Lin",        "program_name": "Data Protection & Cybersecurity",  "trainer_name": "Ravi Menon",     "_issueDayOffset": -58 },
+    { "certificate_id": "CERT-2026-0009", "employee_name": "Tomas Novak",    "program_name": "Project Management Essentials",    "trainer_name": "Dana Whitfield", "_issueDayOffset": -70 },
+    { "certificate_id": "CERT-2026-0010", "employee_name": "Amara Okafor",   "program_name": "Fire Safety & Emergency Response", "trainer_name": "Lena Fischer",   "_issueDayOffset": -83 },
+    { "certificate_id": "CERT-2026-0011", "employee_name": "Lucas Meyer",    "program_name": "Leadership & Management Skills",   "trainer_name": "Omar Haddad",    "_issueDayOffset": -96 },
+    { "certificate_id": "CERT-2026-0012", "employee_name": "Yuki Tanaka",    "program_name": "Quality Management Systems",       "trainer_name": "Ravi Menon",     "_issueDayOffset": -112 },
+    { "certificate_id": "CERT-2026-0013", "employee_name": "Elena Petrova",  "program_name": "Customer Service Excellence",      "trainer_name": "Dana Whitfield", "_issueDayOffset": -131 },
+    { "certificate_id": "CERT-2026-0014", "employee_name": "Samuel Adeyemi", "program_name": "Project Management Essentials",    "trainer_name": "Lena Fischer",   "_issueDayOffset": -150 },
+    { "certificate_id": "CERT-2026-0015", "employee_name": "Nora Svensson",  "program_name": "Workplace Safety Fundamentals",    "trainer_name": "Omar Haddad",    "_issueDayOffset": -170 }
+  ]
+}

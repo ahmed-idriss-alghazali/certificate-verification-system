@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Certificate verification">
+  <rect width="64" height="64" rx="14" fill="#111527"/>
+  <path d="M32 11 49 18v13c0 10.5-7 19.4-17 22-10-2.6-17-11.5-17-22V18l17-7Z" fill="none" stroke="#F9BA1C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m23 32 6.5 6.5L42 25" fill="none" stroke="#F9BA1C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
