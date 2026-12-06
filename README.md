@@ -1,5 +1,11 @@
 # Certificate Verification System
 
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-blue?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 A full-stack certificate issuance and public verification platform. Staff can
 issue, edit, search and download training certificates; anyone can verify a
 certificate from its ID or QR code.
@@ -12,7 +18,56 @@ The project ships in two modes:
 | **Demo** (`DEMO_MODE=true`) | Local JSON file + `seed.json` | None | Try it locally, demos, screenshots |
 
 ---
+## Screenshot
 
+![Verification portal](docs/screenshots/verify.png)
+
+## How it works
+
+```mermaid
+flowchart TD
+    P[Public visitor] --> SPA
+    S[Staff admin] --> SPA
+
+    subgraph APP[Single Node process]
+        SPA[React + Vite frontend] --> API[Express API<br/>JWT, rate limiting]
+        API --> PDF[PDF + QR generation<br/>PDFKit, QRCode]
+    end
+
+    API --> PROD[("SharePoint Excel<br/>via Microsoft Graph")]
+    API -.demo mode.-> DEMO[("Local JSON<br/>seed.json")]
+```
+
+### Verification flow
+
+```mermaid
+sequenceDiagram
+    actor Person as Employer or student
+    participant SPA as Verify page
+    participant API as Express API
+    participant Store as Data store
+
+    Person->>SPA: Enter certificate ID or scan QR
+    SPA->>API: GET /api/verify/:id
+    API->>Store: Look up certificate
+    alt Found
+        Store-->>API: Certificate record
+        API-->>SPA: Valid result
+    else Not found
+        API-->>SPA: Not found result
+    end
+```
+
+### Issuing a certificate
+
+```mermaid
+flowchart LR
+    A[Staff login] --> B[JWT issued]
+    B --> C[Create certificate]
+    C --> D[Saved to data store]
+    D --> E[Download PDF with QR code]
+    E --> F[QR links to public verify page]
+```
 ## Features
 
 - **Public verification portal** — look up a certificate by ID, with a clear
