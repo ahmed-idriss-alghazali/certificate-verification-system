@@ -22,11 +22,16 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const args = new Set(process.argv.slice(2));
 
-function run(cmd, cmdArgs) {
-  console.log(`\n> ${cmd} ${cmdArgs.join(' ')}`);
-  const res = spawnSync(cmd, cmdArgs, { cwd: ROOT, stdio: 'inherit', shell: process.platform === 'win32' });
+// Runs an npm script. npm is a .cmd shim on Windows, so it needs a shell
+// there; the command line is a fixed string, never user input.
+function npmRun(script) {
+  const line = `npm run ${script}`;
+  console.log(`\n> ${line}`);
+  const res = process.platform === 'win32'
+    ? spawnSync(line, { cwd: ROOT, stdio: 'inherit', shell: true })
+    : spawnSync('npm', ['run', script], { cwd: ROOT, stdio: 'inherit' });
   if (res.status !== 0) {
-    console.error(`\nCommand failed: ${cmd} ${cmdArgs.join(' ')}`);
+    console.error(`\nCommand failed: ${line}`);
     process.exit(res.status || 1);
   }
 }
@@ -35,12 +40,12 @@ const has = rel => fs.existsSync(path.join(ROOT, rel));
 
 if (!has('backend/node_modules') || !has('frontend/node_modules')) {
   console.log('Installing dependencies (first run only)...');
-  run('npm', ['run', 'install:all']);
+  npmRun('install:all');
 }
 
 if (!args.has('--skip-build') || !has('frontend/dist/index.html')) {
   console.log('Building the frontend...');
-  run('npm', ['run', 'build']);
+  npmRun('build');
 }
 
 if (args.has('--reset')) {
