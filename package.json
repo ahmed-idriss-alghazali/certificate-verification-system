@@ -9,6 +9,8 @@
     "start": "node backend/src/index.js",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
+    "demo": "node scripts/demo.js",
+    "demo:reset": "node scripts/demo.js --reset",
     "lint": "npm --prefix frontend run lint"
   },
   "engines": {

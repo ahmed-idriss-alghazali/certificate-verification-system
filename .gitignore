@@ -9,6 +9,8 @@ frontend/dist-tsc-node/
 .env.*
 !.env.example
 !**/.env.example
+# demo-only settings, safe to commit (see backend/.env.demo)
+!backend/.env.demo
 
 # ── runtime data (accounts, demo store, SQLite) ───────────────────────────
 backend/users.json

@@ -1,7 +1,14 @@
 const path = require('path');
 
 // Load backend/.env regardless of the directory the process is started from.
-require('dotenv').config({ path: path.join(__dirname, '../.env') });
+// ENV_FILE selects a different file (relative paths resolve against backend/),
+// e.g. ENV_FILE=.env.demo for the built-in demo. Variables already set in the
+// process environment always win over values from the file.
+const BACKEND_DIR = path.join(__dirname, '..');
+const ENV_FILE = process.env.ENV_FILE
+  ? path.resolve(BACKEND_DIR, process.env.ENV_FILE)
+  : path.join(BACKEND_DIR, '.env');
+require('dotenv').config({ path: ENV_FILE });
 
 const express  = require('express');
 const cors     = require('cors');
