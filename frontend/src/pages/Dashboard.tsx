@@ -5,8 +5,6 @@ import { reportsApi } from '../services/api'
 import type { DashboardStats } from '../types'
 import StatsCard from '../components/StatsCard'
 import LoadingSpinner from '../components/LoadingSpinner'
-import StatusBadge from '../components/StatusBadge'
-import { format } from 'date-fns'
 
 export default function Dashboard() {
   const [stats,   setStats]   = useState<DashboardStats | null>(null)

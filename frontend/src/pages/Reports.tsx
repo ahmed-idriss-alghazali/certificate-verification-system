@@ -29,6 +29,8 @@ export default function Reports() {
     finally { setLoading(false) }
   }
 
+  // Load once on mount; later reloads are triggered by the filter button.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { fetchData() }, [])
 
   function fmtDate(d?: string | null) {

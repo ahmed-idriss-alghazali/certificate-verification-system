@@ -99,7 +99,6 @@ export default function VerifyCertificate() {
   }, [certNumber])
 
   const isValid   = result?.found && result.status === 'VALID'
-  const notFound  = result && !result.found
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--s)' }}>

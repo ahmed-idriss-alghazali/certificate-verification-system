@@ -1,5 +1,5 @@
 import { useState, FormEvent } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { Search, Shield, CheckCircle, QrCode } from 'lucide-react'
 import { BRANDING } from '../config/branding'
 
