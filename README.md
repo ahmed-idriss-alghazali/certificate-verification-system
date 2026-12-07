@@ -18,9 +18,22 @@ The project ships in two modes:
 | **Demo** (`DEMO_MODE=true`) | Local JSON file + `seed.json` | None | Try it locally, demos, screenshots |
 
 ---
-## Screenshot
+## Screenshots
 
-![Verification portal](docs/screenshots/verify.png)
+All screenshots are taken from the built-in demo (`npm run demo`) with
+generic sample data.
+
+| Public verification portal | Valid certificate |
+| --- | --- |
+| ![Verification portal](docs/screenshots/verify.png) | ![Valid certificate result](docs/screenshots/verify-valid.png) |
+| **Unknown certificate ID** | **Admin login** |
+| ![Certificate not found](docs/screenshots/verify-not-found.png) | ![Admin login](docs/screenshots/admin-login.png) |
+| **Admin dashboard** | **Certificate management** |
+| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Certificate list](docs/screenshots/admin-certificates.png) |
+
+Generated PDF certificate (with a QR code that links back to the verify page):
+
+![Generated certificate PDF](docs/screenshots/certificate-pdf.png)
 
 ## How it works
 
@@ -114,6 +127,7 @@ flowchart LR
 │   │   ├── assets/          # certificate template (SVG + PNG)
 │   │   └── index.js         # Express app
 │   ├── .env.example
+│   ├── .env.demo            # demo-only settings used by `npm run demo`
 │   └── seed.json            # generic demo data
 ├── frontend/
 │   ├── public/
@@ -126,6 +140,9 @@ flowchart LR
 │   │   └── types/
 │   ├── .env.example
 │   └── index.html
+├── docs/                    # demo guide + screenshots
+├── scripts/demo.js          # cross-platform demo launcher
+├── Start Demo.cmd           # Windows double-click demo launcher
 ├── Dockerfile
 ├── docker-compose.yml
 ├── .env.example             # Docker/compose environment
@@ -134,47 +151,63 @@ flowchart LR
 
 ---
 
-## Quick start (demo mode — no Microsoft account)
+## Try the demo
+
+The repository ships with a built-in demo: no Microsoft account, no database
+and no configuration. It needs **Node.js 18+** only.
+
+**Windows:** double-click **`Start Demo.cmd`**.
+
+**Any OS:**
+
+```bash
+npm run demo
+```
+
+Both install dependencies on the first run (internet required), build the
+frontend, start the server with the demo settings in
+[`backend/.env.demo`](backend/.env.demo) and serve everything at
+<http://localhost:3001>. A real `backend/.env`, if you have one, is never read
+or modified by the demo.
+
+| Page | URL |
+| --- | --- |
+| Public verification | <http://localhost:3001/verify> |
+| Admin login | <http://localhost:3001/admin> |
+| Dashboard | <http://localhost:3001/dashboard> |
+| Certificates | <http://localhost:3001/certificates> |
+| Reports | <http://localhost:3001/reports> |
+
+- **Demo login:** `admin@example.com` / `demo1234`
+- **Sample certificate IDs:** `CERT-2026-0001`, `CERT-2026-0005`,
+  `CERT-2026-0012` (any ID from `CERT-2026-0001` to `CERT-2026-0015`)
+
+Every sample certificate can be verified publicly, edited, deleted and
+downloaded as a PDF whose QR code points back to the local verify page.
+
+**Reset the demo data:** `npm run demo:reset` (or delete `backend/data/demo/`).
+The store and the demo admin account are re-created from `backend/seed.json`
+and `backend/.env.demo`. Use `npm run demo -- --skip-build` to start faster
+when the frontend is already built, and `PORT=4000 npm run demo` to use a
+different port (also set `VERIFY_BASE_URL` so QR codes match).
 
 > **Do not open `frontend/index.html` directly in a browser.** It is the Vite
 > source entry point and will show a blank page. The app must be compiled and
 > served by the Node backend (or by the Vite dev server).
 
+Hosting the demo publicly or embedding it in another site is covered in
+[docs/DEMO.md](docs/DEMO.md).
+
+### Manual demo setup
+
+To run demo mode with your own `backend/.env` instead:
+
 ```bash
-# 1. Install dependencies
 npm run install:all
-
-# 2. Create the backend environment file
-cp backend/.env.example backend/.env
-```
-
-Edit `backend/.env` and uncomment/set:
-
-```env
-DEMO_MODE=true
-SERVE_FRONTEND=true
-ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=ChangeMe123!
-```
-
-Then build the frontend and start the server:
-
-```bash
+cp backend/.env.example backend/.env   # then set DEMO_MODE=true, SERVE_FRONTEND=true
 npm run build
 npm start
 ```
-
-Open <http://localhost:3001>. The demo store is created automatically from
-`backend/seed.json` on first start.
-
-- Public portal: `/verify`
-- Admin login: `/admin` → `admin@example.com` / `ChangeMe123!`
-- Dashboard: `/dashboard`
-- Certificates: `/certificates`
-- Try a sample ID: `CERT-2026-0001`
-
-To reset the demo, stop the server and delete `backend/demo-data.json`; it will
-be re-seeded on the next start.
 
 ---
 
@@ -297,7 +330,9 @@ The app is available on <http://localhost:3001>. Persistent data lives in
 ## Security notes
 
 - Never commit `.env` files, `users.json`, `demo-data.json` or database files.
-  They are listed in `.gitignore`.
+  They are listed in `.gitignore`. The only committed env file,
+  `backend/.env.demo`, contains public demo-only values and must never be used
+  for a real deployment.
 - Replace the default admin password immediately after the first login.
 - Use a long random `JWT_SECRET` in production.
 - The public verification endpoint is rate-limited; adjust
