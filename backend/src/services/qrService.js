@@ -18,7 +18,7 @@ async function generateQRBuffer(certificateNumber) {
     type: 'png',
     width: 200,
     margin: 2,
-    color: { dark: '#1e1e2e', light: '#ffffff' },
+    color: { dark: '#2e1065', light: '#ffffff' },
     errorCorrectionLevel: 'M',
   });
 }
@@ -32,7 +32,7 @@ async function generateQRDataUrl(certificateNumber) {
     type: 'image/png',
     width: 300,
     margin: 2,
-    color: { dark: '#1e1e2e', light: '#ffffff' },
+    color: { dark: '#2e1065', light: '#ffffff' },
     errorCorrectionLevel: 'M',
   });
 }

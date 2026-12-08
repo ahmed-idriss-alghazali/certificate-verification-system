@@ -28,7 +28,7 @@ export default function Login() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'radial-gradient(ellipse at 65% 30%, #1F253C 0%, #111527 55%, #0A0D1B 100%)',
+      background: 'radial-gradient(ellipse at 65% 30%, #6d28d9 0%, #4c1d95 50%, #2e1065 100%)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20,
     }}>
       <div style={{ width: '100%', maxWidth: 440 }} className="animate-up">
@@ -89,7 +89,7 @@ export default function Login() {
 
               <button type="submit" disabled={loading} className="btn btn-primary" style={{ width:'100%', padding:'13px 20px', marginTop: 8 }}>
                 {loading
-                  ? <><div className="spinner spinner-sm" style={{ borderColor:'rgba(249,186,28,.3)', borderTopColor:'var(--g)' }} /> Signing in...</>
+                  ? <><div className="spinner spinner-sm" style={{ borderColor:'rgba(255,255,255,.35)', borderTopColor:'#fff' }} /> Signing in...</>
                   : <><span>Sign In</span><ArrowRight size={16} /></>
                 }
               </button>

@@ -25,12 +25,12 @@ export default function Dashboard() {
     <div className="animate-fade" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       {/* KPI row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 16 }}>
-        <StatsCard title="Total Certificates" value={stats.total_certificates} icon={Award}       iconBg="#F4F3EE" iconColor="var(--n)" accent />
+        <StatsCard title="Total Certificates" value={stats.total_certificates} icon={Award}       iconBg="var(--t)" iconColor="var(--p)" accent />
         <StatsCard title="Valid"              value={stats.valid}              icon={CheckCircle} iconBg="rgba(22,163,74,.1)" iconColor="#16a34a" />
         <StatsCard title="Revoked"            value={stats.revoked}            icon={XCircle}     iconBg="rgba(220,38,38,.1)" iconColor="#dc2626" />
-        <StatsCard title="Expired"            value={stats.expired}            icon={Clock}       iconBg="rgba(180,83,9,.1)"  iconColor="#b45309" />
-        <StatsCard title="Suspended"          value={stats.suspended}          icon={AlertTriangle} iconBg="rgba(234,88,12,.1)" iconColor="#c2410c" />
-        <StatsCard title="Issued This Month"  value={stats.issued_this_month}  icon={TrendingUp}  iconBg="rgba(17,21,39,.07)" iconColor="var(--n)" />
+        <StatsCard title="Expired"            value={stats.expired}            icon={Clock}       iconBg="rgba(113,113,122,.1)" iconColor="#52525b" />
+        <StatsCard title="Suspended"          value={stats.suspended}          icon={AlertTriangle} iconBg="rgba(219,39,119,.1)" iconColor="#be185d" />
+        <StatsCard title="Issued This Month"  value={stats.issued_this_month}  icon={TrendingUp}  iconBg="rgba(16,185,129,.1)" iconColor="#059669" />
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
@@ -71,7 +71,7 @@ export default function Dashboard() {
                     <div style={{ width: 26, height: 26, borderRadius: 7, background: i === 0 ? 'var(--g)' : 'var(--s)',
                                   border: '1px solid var(--ln)', display: 'flex', alignItems: 'center',
                                   justifyContent: 'center', fontSize: 12, fontWeight: 700,
-                                  color: i === 0 ? 'var(--n)' : 'var(--m)', flexShrink: 0 }}>
+                                  color: i === 0 ? '#fff' : 'var(--m)', flexShrink: 0 }}>
                       {i + 1}
                     </div>
                     <span style={{ flex: 1, fontSize: 13.5, color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -115,8 +115,8 @@ export default function Dashboard() {
             onMouseEnter={e => {(e.currentTarget as HTMLElement).style.borderColor = 'var(--n)'}}
             onMouseLeave={e => {(e.currentTarget as HTMLElement).style.borderColor = 'var(--ln)'}}
           >
-            <div style={{ width: 40, height: 40, background: 'var(--n)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <Icon size={18} color="var(--g)" />
+            <div style={{ width: 40, height: 40, background: 'var(--p)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <Icon size={18} color="#fff" />
             </div>
             <div>
               <div style={{ fontWeight: 700, color: 'var(--n)', fontSize: 14 }}>{label}</div>

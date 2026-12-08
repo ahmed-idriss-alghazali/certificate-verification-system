@@ -40,9 +40,9 @@ function getCertificateTypeColors(type: string | null | undefined): React.CSSPro
   }
   if (t.includes('participation')) {
     return {
-      color: '#b45309',
-      backgroundColor: '#fef3c7',
-      border: '1px solid #fde68a',
+      color: '#6d28d9',
+      backgroundColor: '#ede9fe',
+      border: '1px solid #ddd6fe',
       display: 'inline-block',
       padding: '4px 12px',
       borderRadius: '6px',
@@ -53,9 +53,9 @@ function getCertificateTypeColors(type: string | null | undefined): React.CSSPro
   }
   if (t.includes('excellence') || t.includes('appreciation')) {
     return {
-      color: '#b91c1c',
-      backgroundColor: '#fee2e2',
-      border: '1px solid #fecaca',
+      color: '#047857',
+      backgroundColor: '#d1fae5',
+      border: '1px solid #a7f3d0',
       display: 'inline-block',
       padding: '4px 12px',
       borderRadius: '6px',
@@ -157,7 +157,7 @@ export default function VerifyCertificate() {
                   : 'No certificate was found with this ID in our records.'}
               </p>
               {result.certificate_id && (
-                <div style={{ marginTop: 12, display: 'inline-block', background: 'rgba(17,21,39,.07)', borderRadius: 8, padding: '6px 14px', fontFamily: 'monospace', fontSize: 13, color: 'var(--n)', fontWeight: 700 }}>
+                <div style={{ marginTop: 12, display: 'inline-block', background: 'rgba(46,16,101,.07)', borderRadius: 8, padding: '6px 14px', fontFamily: 'monospace', fontSize: 13, color: 'var(--n)', fontWeight: 700 }}>
                   {result.certificate_id}
                 </div>
               )}

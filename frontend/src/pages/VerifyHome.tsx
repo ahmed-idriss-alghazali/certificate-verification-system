@@ -28,7 +28,7 @@ export default function VerifyHome() {
       {/* Hero */}
       <div className="pub-hero">
         {/* Label */}
-        <div style={{ display:'inline-flex', alignItems:'center', gap:8, background:'rgba(249,186,28,.12)', border:'1px solid rgba(249,186,28,.25)', borderRadius:999, padding:'6px 18px', marginBottom:28 }}>
+        <div style={{ display:'inline-flex', alignItems:'center', gap:8, background:'rgba(255,255,255,.08)', border:'1px solid rgba(255,255,255,.18)', borderRadius:999, padding:'6px 18px', marginBottom:28 }}>
           <Shield size={13} color="var(--g)" />
           <span style={{ fontSize:11.5, fontWeight:700, color:'var(--g)', letterSpacing:'.15em', textTransform:'uppercase' }}>
             Official {BRANDING.authority}
@@ -85,7 +85,7 @@ export default function VerifyHome() {
           {[
             { icon: CheckCircle, title:'Instant Verification', desc:'Real-time lookup from our secure database.', color:'rgba(22,163,74,.8)' },
             { icon: Shield,      title:'Tamper-Proof',         desc:'SHA-256 cryptographic hash per certificate.', color:'var(--g)' },
-            { icon: QrCode,      title:'QR Code Support',      desc:'Scan the QR code on any printed certificate.', color:'rgba(99,179,237,.8)' },
+            { icon: QrCode,      title:'QR Code Support',      desc:'Scan the QR code on any printed certificate.', color:'#c4b5fd' },
           ].map(({ icon: Icon, title, desc, color }) => (
             <div key={title} style={{ padding:'22px 18px', borderRadius:14, background:'rgba(255,255,255,.06)', border:'1px solid rgba(255,255,255,.1)', textAlign:'center', backdropFilter:'blur(8px)' }}>
               <Icon size={28} color={color} style={{ marginBottom:12 }} />
@@ -97,7 +97,7 @@ export default function VerifyHome() {
       </div>
 
       {/* Footer */}
-      <div style={{ background:'var(--n3)', borderTop:'1px solid rgba(249,186,28,.15)', padding:'20px 28px', textAlign:'center' }}>
+      <div style={{ background:'var(--n3)', borderTop:'1px solid rgba(255,255,255,.1)', padding:'20px 28px', textAlign:'center' }}>
         <p style={{ fontSize:12, color:'rgba(255,255,255,.3)', letterSpacing:'.08em' }}>
           © {new Date().getFullYear()} {BRANDING.authority} · All certificate verifications are logged for security purposes.
         </p>

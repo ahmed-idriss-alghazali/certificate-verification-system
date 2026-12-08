@@ -194,7 +194,7 @@ export default function Certificates() {
                   ) : certs.map(c => (
                     <tr key={c.certificate_id}>
                       <td>
-                        <span style={{ fontFamily: 'monospace', fontSize: 12.5, fontWeight: 700, color: 'var(--n)', background: 'rgba(17,21,39,.06)', padding: '2px 8px', borderRadius: 5 }}>
+                        <span style={{ fontFamily: 'monospace', fontSize: 12.5, fontWeight: 700, color: 'var(--n)', background: 'rgba(46,16,101,.06)', padding: '2px 8px', borderRadius: 5 }}>
                           {c.certificate_id}
                         </span>
                       </td>
@@ -241,10 +241,10 @@ export default function Certificates() {
       {/* Create / Edit Modal */}
       {modal && (
         <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(17,21,39,.55)', zIndex: 1000,
+          position: 'fixed', inset: 0, background: 'rgba(46,16,101,.55)', zIndex: 1000,
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24,
         }} onClick={e => { if (e.target === e.currentTarget) setModal(null) }}>
-          <div style={{ background: '#fff', borderRadius: 18, padding: 28, width: '100%', maxWidth: 520, boxShadow: '0 24px 64px rgba(17,21,39,.25)' }}>
+          <div style={{ background: '#fff', borderRadius: 18, padding: 28, width: '100%', maxWidth: 520, boxShadow: '0 24px 64px rgba(46,16,101,.25)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
               <div style={{ fontSize: 17, fontWeight: 800, color: 'var(--n)' }}>
                 {modal === 'edit' ? 'Edit Certificate' : 'Issue New Certificate'}

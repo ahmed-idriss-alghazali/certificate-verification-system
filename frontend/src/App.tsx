@@ -18,7 +18,7 @@ export default function App() {
           position="top-right"
           toastOptions={{
             style: { background: 'var(--n)', color: '#fff', fontFamily: "'Century Gothic','URW Gothic','Futura',sans-serif", fontSize: 13 },
-            success: { iconTheme: { primary: 'var(--g)', secondary: 'var(--n)' } },
+            success: { iconTheme: { primary: 'var(--g)', secondary: '#fff' } },
           }}
         />
         <Routes>

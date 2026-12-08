@@ -28,7 +28,7 @@ const POSITIONS = {
     y:        520,   // top-y of text
     fontSize: 42,
     font:     'Helvetica-Bold',
-    color:    '#111527',
+    color:    '#4c1d95',
     align:    'center',
     width:    800,   // box width centered on x → box starts at x - width/2
   },
@@ -37,7 +37,7 @@ const POSITIONS = {
     y:        650,
     fontSize: 28,
     font:     'Helvetica-Bold',
-    color:    '#111527',
+    color:    '#4c1d95',
     align:    'center',
     width:    700,
   },
@@ -46,7 +46,7 @@ const POSITIONS = {
     y:        980,
     fontSize: 18,
     font:     'Helvetica-Bold',
-    color:    '#111527',
+    color:    '#4c1d95',
     align:    'left',
     width:    400,
   },
@@ -87,7 +87,7 @@ async function generateCertificatePDF(cert) {
     type:   'png',
     width:  600,
     margin: 1,
-    color:  { dark: '#111527', light: '#FFFFFF' },
+    color:  { dark: '#2e1065', light: '#FFFFFF' },
   });
 
   return new Promise((resolve, reject) => {

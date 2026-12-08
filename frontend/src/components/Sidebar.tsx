@@ -41,7 +41,7 @@ export default function Sidebar() {
           )
         })}
 
-        <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid rgba(249,186,28,.12)' }}>
+        <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid rgba(255,255,255,.1)' }}>
           <div className="sidebar-section">Public</div>
           <a href="/verify" target="_blank" rel="noopener noreferrer" className="nav-link">
             <ExternalLink size={17} /> Verify Portal
